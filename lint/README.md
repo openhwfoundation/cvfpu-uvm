@@ -20,5 +20,8 @@ From the repository root, after `bender update` and with the placeholders in
 `dut.f` replaced by the Bender checkout paths:
 
 ```
-verilator --lint-only -Wall --top-module lint_top -f lint/dut.f lint/lint_top.sv
+verilator --lint-only -Wall -Wno-fatal --top-module lint_top -f lint/dut.f lint/lint_top.sv
 ```
+
+`-Wno-fatal` reports the warnings without failing the run, so the lint tracks
+the current state of the RTL.

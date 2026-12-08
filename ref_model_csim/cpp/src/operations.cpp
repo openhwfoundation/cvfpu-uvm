@@ -594,7 +594,9 @@ int fcvt_f2f(uint32_t* result, const uint32_t* op1, mpfr_rnd_t rounding_mode, en
     IEEElike2mpfr(op1_mpfr, op1, src_env, rounding_mode, 0, false);
 	mpfr_clear_flags();
 
-    //apply rounding
+    //apply rounding (in an unbounded exponent range: the source format's range can't hold every rounded value)
+    mpfr_set_emin(MPFR_EMIN_MIN);
+    mpfr_set_emax(MPFR_EMAX_MAX);
     int inex = mpfr_prec_round(op1_mpfr,(MBITS(dst_env)+1),rounding_mode);
 	
 	// Change exponent range to destination format
